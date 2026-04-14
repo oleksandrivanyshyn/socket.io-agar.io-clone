@@ -1,8 +1,4 @@
 
-const init = () => {
-    draw();
-    console.log(orbs);
-}
 player.locX =   Math.floor(500 * Math.random() + 10);
 player.locY =   Math.floor(500 * Math.random() + 10);
 const draw = ()=>{

@@ -14,22 +14,23 @@ const settings = {
     worldHeight: 500,
     defaultGenericOrbSize: 5,
 }
-
+const players = [];
 initGame();
 io.on('connection',(socket)=>{
     console.log('a user connected');
-    const playerName = 'Rob';
-    const playerData = new PlayerData(playerName,settings);
-    const playerConfig = new PlayerConfig(settings);
-    const player = new Player(socket.id,playerConfig,playerData);
-    socket.emit('init',{
-        orbs
+    socket.on('init',(playerObj, ackCallback) =>{
+        const playerName = playerObj.playerName;
+        const playerData = new PlayerData(playerName, settings);
+        const playerConfig = new PlayerConfig(settings);
+        const player = new Player(socket.id, playerConfig, playerData);
+        players.push(player);
+        ackCallback(orbs)
     });
 })
 
 function initGame() {
     for(let i = 0; i < 500; i++){
-        orbs.push(new Orb());
+        orbs.push(new Orb(settings));
 
     }
 }
