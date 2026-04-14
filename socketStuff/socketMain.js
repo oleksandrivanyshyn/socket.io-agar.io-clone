@@ -15,10 +15,22 @@ const settings = {
     defaultGenericOrbSize: 5,
 }
 const players = [];
+let tickTockInterval;
 initGame();
+
+
+
 io.on('connection',(socket)=>{
     console.log('a user connected');
     socket.on('init',(playerObj, ackCallback) =>{
+
+        if(!players.length){
+            tickTockInterval = setInterval(()=>{
+                io.to('game').emit('tick',players);
+            },33)
+        }
+
+        socket.join('game');
         const playerName = playerObj.playerName;
         const playerData = new PlayerData(playerName, settings);
         const playerConfig = new PlayerConfig(settings);
@@ -26,6 +38,11 @@ io.on('connection',(socket)=>{
         players.push(player);
         ackCallback(orbs)
     });
+    socket.on('disconnect',()=>{
+        if(!players.length){
+            clearInterval(tickTockInterval);
+        }
+    })
 })
 
 function initGame() {
