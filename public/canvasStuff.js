@@ -9,7 +9,11 @@ const draw = ()=>{
 
     context.translate(camX,camY)
 
+
     players.forEach(p=>{
+        if(!p.playerData){
+            return 
+        }
         context.beginPath()
         context.fillStyle = p.playerData.color;
         context.arc(p.playerData.locX,p.playerData.locY,p.playerData.radius,0,Math.PI*2)
@@ -17,7 +21,7 @@ const draw = ()=>{
         context.lineWidth = 3;
         context.strokeStyle = 'rgb(0,255,0)'
         context.stroke()
-    })
+    }) 
 
     orbs.forEach(orb=>{
         context.beginPath();
@@ -26,7 +30,7 @@ const draw = ()=>{
         context.fill();
     })
 
-    requestAnimationFrame(draw);
+    requestAnimationFrame(draw); 
 }
 
 canvas.addEventListener('mousemove',(event)=>{
